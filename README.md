@@ -31,7 +31,7 @@ cd macos-cleanup-cli
 
 ### Analiza i porównanie
 
-Zacznij od analizy. Przykład pomija część szczegółów i zapisuje raport tekstowy na Biurku. Analizowane pliki pozostają na miejscu.
+Zacznij od analizy. Przykład pomija część szczegółów i zapisuje na Biurku raport ze ścieżkami do plików. Analizowane pliki pozostają na miejscu.
 
 ```bash
 ./analyze_junk_detailed.sh --quick
@@ -48,13 +48,23 @@ Zacznij od analizy. Przykład pomija część szczegółów i zapisuje raport te
 - `--csv-file=PATH` - Eksport do określonego pliku CSV, z nadpisaniem pliku o tej nazwie
 - `--help` - Wyświetl pomoc
 
-W menu `./junk_manager.sh` opcje „Uruchom analizę” i „Pokaż ostatni raport” pozwalają przejrzeć kandydatów. W menu synchronizacji „Porównaj różnice” pokazuje liczbę i rozmiar plików oraz różnice w nazwach.
+W menu `./junk_manager.sh` wybierz „Uruchom analizę” albo „Pokaż ostatni raport”. Opcja „Porównaj różnice” podaje liczbę plików i rozmiar folderów. Jeśli jest dostępny `diff`, pokazuje też do 20 wierszy różnic w nazwach. Pomija zawartość plików.
 
 ### Działania na plikach
 
-Przed usuwaniem przedstaw zakres i uzyskaj zgodę właściciela. Opcje czyszczenia mogą trwale usuwać pliki. „Szybkie czyszczenie” pokazuje katalogi przed potwierdzeniem i obejmuje także cache npm. Zostaw `AUTO_CONFIRM=false`, aby zachować pytania o potwierdzenie przewidziane przez menu.
+Przed usuwaniem przedstaw zakres i uzyskaj zgodę właściciela. Skrypty usuwają pliki z pominięciem Kosza. Zostaw `AUTO_CONFIRM=false`, aby zachować dostępne pytania o potwierdzenie.
 
-Backup i synchronizacja zapisują pliki w celu. Przed wykonaniem sprawdź źródło, cel i oczekiwany skutek. Synchronizacja z lokalnego folderu na dysk zewnętrzny używa `rsync --delete`, jeśli `rsync` jest dostępny. Może wtedy skasować pliki występujące wyłącznie w celu. Zgoda na taką synchronizację musi obejmować także to usuwanie. Przy braku `rsync` skrypt kopiuje pliki przez `cp`. Menu synchronizacji dwukierunkowej jedynie sprawdza obecność `unison`.
+- **„Przejrzyj Downloads”** pokazuje do 20 starych plików. `0` wraca do menu. Po `d` zatwierdzenie numerów od razu usuwa wybrane pliki, nawet przy wyłączonym automatycznym potwierdzaniu. `b` od razu kopiuje widoczne pliki na dostępny dysk.
+- **„Szybkie czyszczenie”** obejmuje pokazane katalogi cache i logów oraz cache npm. Wiek plików i lista z raportu nie ograniczają usuwania.
+- **„Opróżnij kosz”** może trwale usunąć także pliki przeniesione tam przez wersję Python. Przed potwierdzeniem sprawdź, czy są jeszcze potrzebne do odzyskiwania. Historia i raporty nie zawierają treści plików.
+
+### Kopia i odzyskiwanie
+
+Kopii z opcji `b` w „Przejrzyj Downloads” szukaj w `$EXTERNAL_DRIVE/$BACKUP_FOLDER/Downloads_Backup_RRRR-MM-DD`. Kolejna kopia tego samego dnia może nadpisać plik o tej samej nazwie.
+
+Sprawdź dysk, źródło i cel. Backup folderu i synchronizacja na dysk używają tej samej lokalizacji pod nazwą folderu. Kolejna kopia może nadpisać poprzednią. Gdy dostępny jest `rsync`, synchronizacja z Maca na dysk używa `--delete` i może usunąć jedyną kopię plików skasowanych na Macu. Zgoda musi obejmować takie usuwanie.
+
+Przywracaj z dysku do osobnego, pustego folderu i porównaj zawartość przed zastąpieniem oryginałów. Bez `rsync` kopiowanie przez `cp` z maską `*` pomija ukryte wpisy na pierwszym poziomie. Sprawdź potrzebne pliki w kopii, bo menu potrafi wyświetlić komunikat o zakończeniu także po błędzie kopiowania. Synchronizacja dwukierunkowa jedynie sprawdza obecność `unison`.
 
 ## ⚙️ Konfiguracja
 
@@ -76,7 +86,7 @@ AUTO_CONFIRM=false
 
 ## 🧪 Testy
 
-Skrypt `tests/run_all_tests.sh` uruchamia pełny zestaw testów wersji skryptowej. Przed lokalnym uruchomieniem pełnego zestawu sprawdź obowiązujące zasady testów i polecenie właściciela.
+Skrypt `tests/run_all_tests.sh` uruchamia pełny zestaw testów wersji skryptowej. Obowiązują zasady pełnych testów i polecenie właściciela. Próba odczytu konfiguracji w [test_runner.sh](tests/test_runner.sh) ładuje [menedżer](junk_manager.sh) przez `source`, co otwiera rzeczywiste menu z operacjami na plikach użytkownika.
 
 ## 📄 Licencja
 
