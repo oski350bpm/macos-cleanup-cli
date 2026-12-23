@@ -21,6 +21,13 @@ cheaper existing route: a batch read, an existing projection or a narrower
 select. Not a finding in tests, one-off scripts or inputs bounded to a few
 items, and not a reason to ask for caching or monitoring.
 
+### New refusal or limit without a basis: report as P1
+
+A new or tightened refusal, limit or required consent for which the PR names neither
+the owner's decision nor the fact that forces it. When you ask for a refusal yourself,
+name that basis too; by default propose to inform or to wait. Not a finding for
+malformed input or for protection of data, money and access.
+
 ### Tests: report as P1
 
 GitHub review shows only P0 and P1 by default, so report these as P1:
@@ -53,4 +60,14 @@ Do not ask for more tests on a visual- or copy-only change. Ask for one
 behavioral test when logic, data, money, auth, migrations or data-loss paths
 change without one. On a bug fix whose description names no case or issue,
 ask for it.
+
+### Check after release: report as P1
+
+For a change to product behavior, read the check instruction in the PR description
+(`Check after release` or the project's own heading). Report a required step that is
+missing, contradicts the diff, or is unknown or infeasible with the role, access and
+data it names. Name the step and the missing fact; the lead resolves it before merge.
+Not a finding when an authorized alternative proves the same result, a later event has
+a date, role and feasible way to read it, or the gap concerns an optional step. If you
+cannot read the description, say so and do not report the instruction as missing.
 <!-- shared-review-guidelines:end -->
